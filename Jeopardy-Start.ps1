@@ -4,6 +4,20 @@
 
 param([string]$Port = "7777")
 
+# Obter o diretorio onde este script esta
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+# Converter para path WSL (assume que esta em C:\)
+# Exemplo: C:\Users\username\jeopardy-edu -> /mnt/c/Users/username/jeopardy-edu
+$WslPath = $ScriptDir -replace '\\', '/' -replace 'C:', '/mnt/c' -replace 'D:', '/mnt/d'
+
+# Verificar se jeopardy.bb existe
+if (-not (Test-Path "$ScriptDir\jeopardy.bb")) {
+    Write-Error "jeopardy.bb nao encontrado em $ScriptDir"
+    Write-Error "Este script deve estar na mesma pasta que jeopardy.bb"
+    exit 1
+}
+
 # Matar processo WSL anterior na porta
 $killCmd = "bash -c ""fuser -k ${Port}/tcp 2>/dev/null; sleep 1"""
 Start-Process -FilePath "wsl.exe" -ArgumentList $killCmd -WindowStyle Hidden -Wait
@@ -23,11 +37,12 @@ if ($isAdmin) {
     Write-Host "Sem admin — a usar IP WSL directamente: $accessUrl"
 }
 
-# Arrancar servidor
-$wslCmd = "bash -c ""cd /mnt/c/Users/diogo/knowledge-graph && bb jeopardy.bb --port $Port > /tmp/jeopardy.log 2>&1"""
+# Arrancar servidor usando o path descoberto automaticamente
+$wslCmd = "bash -c ""cd '$WslPath' && bb jeopardy.bb --port $Port > /tmp/jeopardy.log 2>&1"""
 $p = Start-Process -FilePath "wsl.exe" -ArgumentList $wslCmd -WindowStyle Hidden -PassThru
 
 # Escrever o URL de acesso para o .bat ler
 $accessUrl | Out-File -FilePath "$env:TEMP\jeopardy_url.txt" -Encoding ascii
 
 Write-Host "Servidor iniciado (PID: $($p.Id)) — $accessUrl"
+Write-Host "Diretorio WSL: $WslPath"
