@@ -1,0 +1,8 @@
+id: triangulo
+label: triângulo
+keywords: figura geométrica, vértice, segmento
+
+text:
+Um triângulo é uma figura geométrica formada por três segmentos que ligam três vértices.
+
+links: figura geométrica, vértice, segmento

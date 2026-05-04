@@ -1,0 +1,8 @@
+id: sucessao
+label: Sucessão
+keywords: função, naturais, domínio, termo, índice, ordem
+
+text:
+Uma sucessão é uma função cujo domínio é o conjunto dos números naturais (ou um subconjunto finito dele). Cada valor da função é chamado termo; a sua posição é o índice ou ordem. Escreve-se (a_n) ou a_1, a_2, a_3, ...
+
+links: progressao_aritmetica, progressao_geometrica, termo_geral

@@ -1,0 +1,8 @@
+id: razao_aritmetica
+label: Razão de uma Progressão Aritmética
+keywords: diferença, constante, d, consecutivos
+
+text:
+A razão de uma PA é a diferença constante d = a_(n+1) - a_n entre quaisquer dois termos consecutivos. Pode ser positiva, negativa ou nula. Determina completamente o comportamento da progressão junto com o primeiro termo.
+
+links: progressao_aritmetica, termo_geral

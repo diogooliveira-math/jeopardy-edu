@@ -1,0 +1,8 @@
+id: soma_progressao_geometrica
+label: Soma de uma PG
+keywords: soma, primeiros n termos, S_n, fórmula, razão
+
+text:
+A soma dos primeiros n termos de uma PG (com r diferente de 1) é S_n = a_1 * (r^n - 1) / (r - 1). Quando |r| < 1 e n tende para infinito, a soma infinita converge para S = a_1 / (1 - r).
+
+links: progressao_geometrica, termo_geral

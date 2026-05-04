@@ -1,0 +1,23 @@
+# Data files
+jeopardy-data.json
+*.json~
+
+# Babashka cache
+.cpcache/
+.nrepl-port
+
+# Emacs
+.emacs.desktop
+*~
+\#*\#
+.\#*
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output
+output/*.json

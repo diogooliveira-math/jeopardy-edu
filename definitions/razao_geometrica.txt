@@ -1,0 +1,8 @@
+id: razao_geometrica
+label: Razão de uma Progressão Geométrica
+keywords: quociente, constante, r, consecutivos
+
+text:
+A razão de uma PG é o quociente constante r = a_(n+1) / a_n entre quaisquer dois termos consecutivos (com a_n diferente de zero). Pode ser qualquer número real não nulo. Se r = 1 todos os termos são iguais.
+
+links: progressao_geometrica, termo_geral

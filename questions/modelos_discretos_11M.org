@@ -1,0 +1,69 @@
+* Modelos Discretos — 11ºM
+
+** Progressão Aritmética
+
+*** 100
+Pista: Numa PA, este valor é SEMPRE igual entre dois termos consecutivos.
+Resposta: A razão (d)
+Conceito: razao_aritmetica
+
+*** 200
+Pista: A fórmula para calcular o n-ésimo termo de uma PA a partir do primeiro termo a₁ e da razão d.
+Resposta: aₙ = a₁ + (n-1)d
+Conceito: termo_geral
+
+*** 300
+Pista: O Sporting marcou: 1 golo, 3 golos, 5 golos... Quantos golos na 10ª jornada?
+Resposta: 19 golos  (a₁=1, d=2 → a₁₀ = 1+9×2 = 19)
+Conceito: progressao_aritmetica
+
+** Progressão Geométrica
+
+*** 100
+Pista: Numa PG, obtém-se cada termo multiplicando o anterior por este valor constante.
+Resposta: A razão (r)
+Conceito: razao_geometrica
+
+*** 200
+Pista: O André poupa €2, €4, €8, €16... Qual a razão desta progressão?
+Resposta: r = 2
+Conceito: progressao_geometrica
+
+*** 300
+Pista: O André poupa €2 na semana 1, duplicando sempre. Quanto poupou na semana 8?
+Resposta: €256  (a₈ = 2 × 2⁷ = 256)
+Conceito: progressao_geometrica
+
+** Soma de Progressões
+
+*** 100
+Pista: A fórmula da soma dos n primeiros termos de uma PA com primeiro termo a₁ e último aₙ.
+Resposta: Sₙ = n × (a₁ + aₙ) / 2
+Conceito: soma_progressao_aritmetica
+
+*** 200
+Pista: No jogo de perguntas, a 1ª vale 100pts, a 2ª 200pts... Qual a pontuação máxima com 10 perguntas?
+Resposta: 5500 pts  (S₁₀ = 10×(100+1000)/2 = 5500)
+Conceito: soma_progressao_aritmetica
+
+*** 300
+Pista: Uma equipa acertou nas 5 ÚLTIMAS de 10 perguntas (100, 200, ..., 1000). Qual a sua pontuação?
+Resposta: 4000 pts  (S = 5×(600+1000)/2 = 4000)
+Conceito: soma_progressao_aritmetica
+
+** Sucessões
+
+*** 100
+Pista: Uma sucessão é uma função cujo domínio é este conjunto numérico.
+Resposta: Os números naturais ℕ
+Conceito: sucessao
+
+*** 200
+Pista: Qual o nome do termo a₁ numa progressão?
+Resposta: Primeiro termo (ou termo inicial)
+Conceito: sucessao
+
+*** 300
+Pista: A sequência 2, 6, 18, 54, ... é uma PA ou uma PG? Indica a razão.
+Resposta: PG com r = 3
+Conceito: progressao_geometrica

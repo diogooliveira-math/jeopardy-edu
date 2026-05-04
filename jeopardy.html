@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeopardy do Professor</title>
+<style>
+:root {
+  --bg:#060622; --panel:#0d0d3a; --border:#2a2a7a; --gold:#f5c518;
+  --green:#4caf50; --red:#e53935; --blue:#5c9dff; --white:#fff;
+  --font:'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:var(--font);min-height:100vh}
+
+/* ── Nav ── */
+nav{background:#0a0a2e;border-bottom:2px solid var(--gold);padding:10px 20px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav h1{color:var(--gold);font-size:1.3rem;letter-spacing:2px;text-transform:uppercase;margin-right:auto}
+.nav-btn{background:transparent;border:1px solid #444;color:#ccc;padding:5px 12px;
+         border-radius:6px;cursor:pointer;font-size:.85rem;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{border-color:var(--gold);color:var(--gold)}
+#conn{font-size:.75rem;padding:3px 10px;border-radius:12px;background:#440000;color:#f88}
+#conn.ok{background:#004400;color:#8f8}
+
+/* ── Pages ── */
+.page{display:none;padding:20px;max-width:1100px;margin:0 auto}
+.page.active{display:block}
+
+/* ── Cards / panels ── */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{color:var(--gold);margin-bottom:14px;font-size:1.1rem}
+
+/* ── Buttons ── */
+.btn{padding:8px 18px;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:bold;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn-gold{background:var(--gold);color:#000}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:transparent;border:1px solid #555;color:#ccc}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:4px 10px;font-size:.8rem}
+
+/* ── Forms ── */
+input,select{background:#0a0a2e;border:1px solid #444;color:#fff;padding:7px 12px;
+             border-radius:6px;font-size:.9rem;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.form-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.form-row label{white-space:nowrap;font-size:.85rem;color:#aaa;min-width:80px}
+
+/* ── Turma selector ── */
+#turma-list{display:flex;flex-wrap:wrap;gap:10px}
+.turma-card{background:var(--panel);border:2px solid var(--border);border-radius:10px;
+            padding:14px 20px;cursor:pointer;transition:all .2s;min-width:140px;text-align:center}
+.turma-card:hover{border-color:var(--gold);background:#15154a}
+.turma-card .tc-name{font-size:1.1rem;font-weight:bold;color:var(--gold)}
+.turma-card .tc-eq{font-size:.8rem;color:#aaa;margin-top:4px}
+
+/* ── Equipas ── */
+#equipa-list{display:flex;flex-direction:column;gap:8px}
+.equipa-row{display:flex;align-items:center;gap:10px;background:#0a0a2e;
+            border:1px solid #333;border-radius:8px;padding:10px 14px}
+.equipa-name{font-weight:bold;color:var(--gold);min-width:100px}
+.equipa-members{flex:1;font-size:.85rem;color:#aaa}
+.liga-pts{font-size:.9rem;color:var(--green);font-weight:bold;min-width:70px;text-align:right}
+
+/* ── Board ── */
+#board-wrap{overflow-x:auto}
+#grid{display:grid;gap:8px}
+.cat-header{background:#12126a;border:2px solid var(--gold);border-radius:8px;
+            padding:10px;text-align:center;font-weight:bold;color:var(--gold);
+            text-transform:uppercase;font-size:.85rem;letter-spacing:1px}
+.cell{background:#0c0c6e;border:2px solid #3333aa;border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.6rem;font-weight:bold;color:var(--gold);cursor:pointer;
+      min-height:72px;transition:all .15s;user-select:none}
+.cell:hover:not(.done){background:#2828a8;border-color:var(--gold);transform:scale(1.03)}
+.cell.done{background:#0d2a0d;color:#2a6a2a;cursor:default;border-color:#1a4a1a;font-size:1.1rem}
+
+/* ── Scoreboard ── */
+#scoreboard{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.team-score{background:rgba(255,255,255,.07);border:1px solid var(--gold);border-radius:8px;
+            padding:6px 14px;font-size:1rem;font-weight:bold}
+.team-score span{color:var(--gold)}
+
+/* ── Modal ── */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
+         z-index:100;align-items:center;justify-content:center;padding:20px}
+#overlay.vis{display:flex}
+#modal{background:#0d0d40;border:3px solid var(--gold);border-radius:16px;
+       max-width:680px;width:100%;padding:28px;position:relative;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#modal .badge{display:inline-block;background:var(--gold);color:#000;font-weight:bold;
+              font-size:.8rem;border-radius:20px;padding:2px 12px;margin-bottom:12px;
+              text-transform:uppercase;letter-spacing:1px}
+#modal h2{font-size:1.5rem;margin-bottom:18px;line-height:1.4}
+#ans-block{display:none;background:rgba(255,255,255,.06);border-left:4px solid var(--green);
+           border-radius:8px;padding:14px;margin-bottom:12px}
+#ans-block h3{color:var(--green);margin-bottom:6px;font-size:.9rem}
+#ans-text{font-size:1.1rem;font-weight:bold}
+#concept-block{display:none;background:rgba(255,255,255,.04);border-left:4px solid var(--blue);
+               border-radius:8px;padding:12px;margin-bottom:12px;font-size:.85rem;color:#a0b0ff}
+#concept-block strong{color:#8090ff;display:block;margin-bottom:4px}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.modal-actions .btn{flex:1;min-width:100px}
+#award-row{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+#award-row.vis{display:flex}
+.award-btn{flex:1;min-width:90px;padding:8px;border:1px solid #555;border-radius:8px;
+           background:#1a1a4a;color:#fff;cursor:pointer;font-size:.85rem;transition:background .2s}
+.award-btn:hover{background:#2a2a6a;border-color:var(--gold)}
+.award-btn .pts{font-size:.75rem;color:var(--gold)}
+#modal-close-x{position:absolute;top:10px;right:14px;background:none;border:none;
+               color:#888;font-size:1.3rem;cursor:pointer}
+#modal-close-x:hover{color:#fff}
+
+/* ── Liga ── */
+.liga-table{width:100%;border-collapse:collapse;margin-top:10px}
+.liga-table th{text-align:left;padding:8px 12px;border-bottom:1px solid #333;
+               font-size:.8rem;color:#888;text-transform:uppercase}
+.liga-table td{padding:8px 12px;border-bottom:1px solid #1a1a3a;font-size:.9rem}
+.liga-table tr:first-child td{color:var(--gold);font-weight:bold}
+.rank{color:var(--gold);font-weight:bold;min-width:30px;display:inline-block}
+
+/* ── Sessões historial ── */
+.sessao-row{background:#0a0a2e;border:1px solid #222;border-radius:6px;
+            padding:8px 12px;margin-bottom:6px;font-size:.85rem}
+.sessao-row .sdata{color:#888;margin-right:10px}
+.sessao-row .sscores{color:#ccc}
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+       background:#1a1a4a;border:1px solid var(--gold);color:#fff;padding:8px 22px;
+       border-radius:24px;font-size:.95rem;z-index:200;transition:transform .3s;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── End screen ── */
+#end-scores{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.end-row{display:flex;align-items:center;gap:12px;padding:10px 16px;
+         background:#0a0a2e;border-radius:8px}
+.end-rank{font-size:1.4rem;min-width:40px}
+.end-name{flex:1;font-weight:bold}
+.end-pts{font-size:1.3rem;color:var(--gold);font-weight:bold}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>⚡ Jeopardy</h1>
+  <button class="nav-btn" id="nav-home" onclick="showPage('home')">Turmas</button>
+  <button class="nav-btn" id="nav-game" onclick="showPage('game')" style="display:none">Jogo</button>
+  <button class="nav-btn" id="nav-liga" onclick="showPage('liga')" style="display:none">Liga</button>
+  <span id="conn">a ligar...</span>
+</nav>
+
+<!-- ── PAGE: HOME ── -->
+<div class="page active" id="page-home">
+  <div class="card">
+    <h2>Seleccionar Turma</h2>
+    <div id="turma-list"></div>
+    <div class="form-row" style="margin-top:16px">
+      <input id="new-turma" placeholder="Nome da nova turma (ex: 11M)" style="max-width:240px">
+      <button class="btn btn-gold btn-sm" onclick="createTurma()">+ Turma</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: TURMA ── -->
+<div class="page" id="page-turma">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <button class="btn btn-ghost btn-sm" onclick="showPage('home')">← Turmas</button>
+    <h2 id="turma-title" style="color:var(--gold);font-size:1.3rem"></h2>
+  </div>
+
+  <div class="card">
+    <h2>Equipas</h2>
+    <div id="equipa-list"></div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid #222">
+      <div class="form-row">
+        <label>Equipa</label>
+        <input id="eq-nome" placeholder="Nome da equipa">
+      </div>
+      <div class="form-row">
+        <label>Membros</label>
+        <input id="eq-membros" placeholder="João, Maria, Rui  (separados por vírgula)">
+      </div>
+      <button class="btn btn-green btn-sm" onclick="saveEquipa()">Guardar Equipa</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Iniciar Jogo</h2>
+    <div class="form-row">
+      <label>Desafio</label>
+      <select id="set-select"></select>
+    </div>
+    <button class="btn btn-gold" onclick="startGame()">▶ Iniciar Jogo</button>
+  </div>
+</div>
+
+<!-- ── PAGE: GAME ── -->
+<div class="page" id="page-game">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+    <div id="scoreboard"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="endGame()">✓ Terminar & Guardar</button>
+      <button class="btn btn-red btn-sm" onclick="resetGame()">↺ Abandonar</button>
+    </div>
+  </div>
+  <div id="board-wrap"><div id="grid"></div></div>
+</div>
+
+<!-- ── PAGE: END ── -->
+<div class="page" id="page-end">
+  <div class="card">
+    <h2>🏆 Fim do Jogo</h2>
+    <div id="end-scores"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="showPage('liga')">Ver Liga</button>
+      <button class="btn btn-ghost" onclick="exportCSV()">⬇ Exportar CSV</button>
+      <button class="btn btn-ghost" onclick="showPage('home')">Voltar às Turmas</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: LIGA ── -->
+<div class="page" id="page-liga">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <button class="btn btn-ghost btn-sm" onclick="showPage('home')">← Turmas</button>
+    <h2 id="liga-title" style="color:var(--gold);font-size:1.3rem"></h2>
+    <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="exportCSV()">⬇ CSV</button>
+  </div>
+  <div class="card">
+    <h2>Classificação Geral</h2>
+    <table class="liga-table">
+      <thead><tr><th>#</th><th>Equipa</th><th>Membros</th><th>Total pts</th></tr></thead>
+      <tbody id="liga-tbody"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Histórico de Sessões</h2>
+    <div id="sessoes-list"></div>
+  </div>
+</div>
+
+<!-- ── Modal ── -->
+<div id="overlay">
+  <div id="modal">
+    <button id="modal-close-x" onclick="closeModal()">✕</button>
+    <span class="badge" id="modal-badge"></span>
+    <h2 id="modal-clue"></h2>
+    <div id="ans-block"><h3>✓ Resposta</h3><div id="ans-text"></div></div>
+    <div id="concept-block"><strong id="concept-label"></strong><span id="concept-text"></span></div>
+    <div class="modal-actions">
+      <button class="btn btn-gold" id="btn-reveal" onclick="revealAnswer()">Mostrar Resposta</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Fechar</button>
+    </div>
+    <div id="award-row"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let currentTurma = null;
+let currentQ     = null;
+let lastEndData  = null;
+let ligaData     = null;
+
+// ── Audio (Web Audio API — sintetizado, sem ficheiros) ─────────────────────
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(freq, duration, type='sine', vol=0.3) {
+  const osc  = AC.createOscillator();
+  const gain = AC.createGain();
+  osc.connect(gain); gain.connect(AC.destination);
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, AC.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + duration);
+  osc.start(); osc.stop(AC.currentTime + duration);
+}
+
+function playAward(pts) {
+  // fanfarra proporcional aos pontos
+  const notes = pts >= 300 ? [523,659,784,1047] :
+                pts >= 200 ? [440,554,659]       : [330,415,523];
+  notes.forEach((f,i) => setTimeout(() => playTone(f,.18,'square',.2), i*120));
+}
+
+function playReveal() { playTone(660,.15,'sine',.15); }
+function playError()  { playTone(180,.4,'sawtooth',.2); }
+
+// ── Utils ──────────────────────────────────────────────────────────────────
+function toast(msg, d=2200) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), d);
+}
+
+async function api(path, opts={}) {
+  try {
+    const r = await fetch('/api' + path, {
+      headers: {'Content-Type':'application/json'}, ...opts
+    });
+    return await r.json();
+  } catch(e) {
+    setConn(false); return null;
+  }
+}
+
+function setConn(ok) {
+  const el = document.getElementById('conn');
+  el.textContent = ok ? '● ligado' : '✗ sem servidor';
+  el.className = ok ? 'ok' : '';
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + id);
+  if(nb) nb.classList.add('active');
+  
+  // Auto-load data when switching to certain pages
+  if(id === 'liga') loadLiga();
+  else if(id === 'home') loadTurmas();
+  else if(id === 'game') loadGameState();
+}
+
+// ── HOME ───────────────────────────────────────────────────────────────────
+async function loadTurmas() {
+  const d = await api('/turmas');
+  if(!d) return;
+  setConn(true);
+  const wrap = document.getElementById('turma-list');
+  wrap.innerHTML = '';
+  for(const t of (d.turmas||[])) {
+    const td = await api('/turmas/' + t);
+    const neq = td ? Object.keys(td.equipas||{}).length : '?';
+    const el = document.createElement('div');
+    el.className = 'turma-card';
+    el.innerHTML = `<div class="tc-name">${t}</div><div class="tc-eq">${neq} equipas</div>`;
+    el.onclick = () => openTurma(t);
+    wrap.appendChild(el);
+  }
+}
+
+async function createTurma() {
+  const nome = document.getElementById('new-turma').value.trim();
+  if(!nome) return;
+  const d = await api('/turmas', {method:'POST', body:JSON.stringify({turma:nome})});
+  if(d?.ok) { document.getElementById('new-turma').value=''; loadTurmas(); toast('Turma criada'); }
+}
+
+// ── TURMA ──────────────────────────────────────────────────────────────────
+async function openTurma(nome) {
+  currentTurma = nome;
+  document.getElementById('turma-title').textContent = '📚 Turma ' + nome;
+  document.getElementById('nav-game').style.display = '';
+  document.getElementById('nav-liga').style.display = '';
+  showPage('turma');
+  loadEquipas();
+  loadSets();
+}
+
+async function loadEquipas() {
+  const d = await api('/turmas/' + currentTurma);
+  if(!d) return;
+  const wrap = document.getElementById('equipa-list');
+  wrap.innerHTML = '';
+  const liga = d.liga || {};
+  for(const [nome, info] of Object.entries(d.equipas||{})) {
+    const pts = liga[nome] || 0;
+    const membros = (info.membros||[]).join(', ') || '—';
+    const row = document.createElement('div');
+    row.className = 'equipa-row';
+    row.innerHTML = `
+      <span class="equipa-name">${nome}</span>
+      <span class="equipa-members">${membros}</span>
+      <span class="liga-pts">${pts} pts</span>
+      <button class="btn btn-ghost btn-sm" onclick="deleteEquipa('${nome}')">✕</button>`;
+    wrap.appendChild(row);
+  }
+  if(!Object.keys(d.equipas||{}).length)
+    wrap.innerHTML = '<p style="color:#555;font-size:.85rem">Nenhuma equipa ainda.</p>';
+}
+
+async function saveEquipa() {
+  const nome    = document.getElementById('eq-nome').value.trim();
+  const membros = document.getElementById('eq-membros').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!nome) return;
+  await api('/turmas/'+currentTurma+'/equipas', {method:'POST', body:JSON.stringify({nome,membros})});
+  document.getElementById('eq-nome').value='';
+  document.getElementById('eq-membros').value='';
+  loadEquipas(); toast('Equipa guardada');
+}
+
+async function deleteEquipa(nome) {
+  if(!confirm(`Remover equipa "${nome}"?`)) return;
+  await api('/turmas/'+currentTurma+'/equipas/'+encodeURIComponent(nome), {method:'DELETE'});
+  loadEquipas();
+}
+
+async function loadSets() {
+  const d = await api('/sets');
+  const sel = document.getElementById('set-select');
+  sel.innerHTML = '';
+  for(const s of (d?.sets||[])) {
+    const opt = document.createElement('option');
+    opt.value = s.id; opt.textContent = s.label;
+    sel.appendChild(opt);
+  }
+}
+
+// ── JOGO ───────────────────────────────────────────────────────────────────
+async function startGame() {
+  const setId = document.getElementById('set-select').value;
+  if(!setId) { toast('Escolhe um desafio'); return; }
+  const d = await api('/game/start', {
+    method:'POST', body:JSON.stringify({turma:currentTurma, 'set-id':setId})
+  });
+  if(d?.ok) { showPage('game'); loadGameState(); }
+  else toast(d?.error || 'Erro ao iniciar');
+}
+
+async function loadGameState() {
+  const d = await api('/game/state');
+  if(!d || d.active === false) return;
+  renderBoard(d);
+  renderScoreboard(d.scores);
+}
+
+function renderScoreboard(scores) {
+  const sb = document.getElementById('scoreboard');
+  sb.innerHTML = '';
+  for(const [t,pts] of Object.entries(scores||{})) {
+    const div = document.createElement('div');
+    div.className = 'team-score';
+    div.innerHTML = `${t}: <span>${pts}</span>`;
+    sb.appendChild(div);
+  }
+}
+
+function renderBoard(data) {
+  const grid = document.getElementById('grid');
+  const revealed = new Set(data.revealed);
+  const cats = [...new Set(data.questions.map(q=>q.category))];
+  const points = [...new Set(data.questions.map(q=>q.points))].sort((a,b)=>a-b);
+  const qmap = {};
+  for(const q of data.questions) qmap[q.category+'__'+q.points] = q;
+  grid.style.gridTemplateColumns = `repeat(${cats.length}, 1fr)`;
+  grid.innerHTML = '';
+  for(const c of cats) {
+    const h = document.createElement('div');
+    h.className = 'cat-header'; h.textContent = c;
+    grid.appendChild(h);
+  }
+  for(const pts of points) {
+    for(const cat of cats) {
+      const q = qmap[cat+'__'+pts];
+      const cell = document.createElement('div');
+      const done = q && revealed.has(q.id);
+      cell.className = 'cell' + (done?' done':'');
+      cell.textContent = done ? '✓' : pts+' pts';
+      if(q && !done) cell.onclick = () => openQuestion(q);
+      grid.appendChild(cell);
+    }
+  }
+}
+
+function openQuestion(q) {
+  currentQ = q;
+  document.getElementById('modal-badge').textContent = q.category + '  —  ' + q.points + ' pts';
+  document.getElementById('modal-clue').textContent  = q.clue;
+  document.getElementById('ans-block').style.display = 'none';
+  document.getElementById('concept-block').style.display = 'none';
+  document.getElementById('award-row').classList.remove('vis');
+  document.getElementById('btn-reveal').style.display = '';
+  document.getElementById('overlay').classList.add('vis');
+}
+
+async function revealAnswer() {
+  playReveal();
+  const d = await api('/game/reveal', {method:'POST', body:JSON.stringify({id:currentQ.id})});
+  if(!d) return;
+  document.getElementById('ans-text').textContent = d.answer;
+  document.getElementById('ans-block').style.display = 'block';
+  if(d.concept?.label) {
+    document.getElementById('concept-label').textContent = '📚 ' + d.concept.label;
+    document.getElementById('concept-text').textContent  = d.concept.text || '';
+    document.getElementById('concept-block').style.display = 'block';
+  }
+  document.getElementById('btn-reveal').style.display = 'none';
+  renderAwardButtons(currentQ.points);
+  loadGameState();
+}
+
+async function awardPoints(equipa, pts) {
+  playAward(pts);
+  const d = await api('/game/score', {method:'POST', body:JSON.stringify({equipa, points:pts})});
+  if(d) { renderScoreboard(d.scores); toast(`+${pts} pts para ${equipa} 🎉`); }
+}
+
+function renderAwardButtons(pts) {
+  const row = document.getElementById('award-row');
+  row.innerHTML = '';
+  api('/game/state').then(d => {
+    for(const t of Object.keys(d?.scores||{})) {
+      const btn = document.createElement('button');
+      btn.className = 'award-btn';
+      btn.innerHTML = `${t}<br><span class="pts">+${pts} pts</span>`;
+      btn.onclick = () => awardPoints(t, pts);
+      row.appendChild(btn);
+    }
+    row.classList.add('vis');
+  });
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('vis');
+  currentQ = null;
+}
+
+async function endGame() {
+  if(!confirm('Terminar o jogo e guardar os resultados na liga?')) return;
+  const d = await api('/game/end', {method:'POST', body:JSON.stringify({})});
+  if(d?.sessao) {
+    lastEndData = d;
+    renderEndScreen(d);
+    showPage('end');
+  }
+}
+
+function renderEndScreen(d) {
+  const scores = d.sessao.scores;
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const medals = ['🥇','🥈','🥉'];
+  document.getElementById('end-scores').innerHTML = sorted.map(([t,pts],i) =>
+    `<div class="end-row">
+      <span class="end-rank">${medals[i]||'  '}</span>
+      <span class="end-name">${t}</span>
+      <span class="end-pts">${pts} pts</span>
+    </div>`).join('');
+}
+
+async function resetGame() {
+  if(!confirm('Abandonar o jogo sem guardar?')) return;
+  await api('/game/reset', {method:'POST', body:JSON.stringify({})});
+  showPage('turma');
+}
+
+// ── LIGA ───────────────────────────────────────────────────────────────────
+async function loadLiga() {
+  if(!currentTurma) return;
+  document.getElementById('liga-title').textContent = '🏆 Liga — Turma ' + currentTurma;
+  const d = await api('/turmas/' + currentTurma + '/liga');
+  if(!d) return;
+  ligaData = d;
+
+  // Ranking
+  const tbody = document.getElementById('liga-tbody');
+  const equipas = d.equipas || {};
+  const liga    = d.liga    || {};
+  const sorted  = Object.entries(liga).sort((a,b)=>b[1]-a[1]);
+  tbody.innerHTML = sorted.map(([nome,pts],i) => {
+    const membros = (equipas[nome]?.membros||[]).join(', ') || '—';
+    return `<tr>
+      <td><span class="rank">${i+1}º</span></td>
+      <td>${nome}</td>
+      <td style="color:#888;font-size:.8rem">${membros}</td>
+      <td style="color:var(--gold);font-weight:bold">${pts}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" style="color:#555">Nenhuma sessão ainda.</td></tr>';
+
+  // Sessões
+  const sl = document.getElementById('sessoes-list');
+  const sessoes = (d.sessoes||[]).slice().reverse();
+  sl.innerHTML = sessoes.map(s => {
+    const sc = Object.entries(s.scores).sort((a,b)=>b[1]-a[1]).map(([t,p])=>`${t}: ${p}`).join(' | ');
+    return `<div class="sessao-row">
+      <span class="sdata">${s.data}</span>
+      <span style="color:#888;font-size:.8rem;margin-right:8px">${s['set-id']||''}</span>
+      <span class="sscores">${sc}</span>
+    </div>`;
+  }).join('') || '<p style="color:#555;font-size:.85rem">Nenhuma sessão guardada.</p>';
+}
+
+// ── CSV Export ─────────────────────────────────────────────────────────────
+async function exportCSV() {
+  const turma = currentTurma;
+  if(!turma) return;
+  const d = ligaData || await api('/turmas/' + turma + '/liga');
+  if(!d) return;
+
+  const equipas  = d.equipas  || {};
+  const liga     = d.liga     || {};
+  const sessoes  = d.sessoes  || [];
+  const dates    = sessoes.map(s=>s.data);
+
+  let csv = `Turma,${turma}\n`;
+  csv += ['Equipa','Membros','Total',...dates].join(',') + '\n';
+
+  for(const [nome,pts] of Object.entries(liga).sort((a,b)=>b[1]-a[1])) {
+    const membros = (equipas[nome]?.membros||[]).join('; ');
+    const byDate  = dates.map(d => {
+      const s = sessoes.find(s=>s.data===d);
+      return s?.scores?.[nome] ?? 0;
+    });
+    csv += [nome, `"${membros}"`, pts, ...byDate].join(',') + '\n';
+  }
+
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `jeopardy_${turma}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+// ── Keyboard ───────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeModal();
+});
+document.getElementById('overlay').addEventListener('click', e => {
+  if(e.target === document.getElementById('overlay')) closeModal();
+});
+
+// ── Nav hooks ──────────────────────────────────────────────────────────────
+document.getElementById('nav-liga').addEventListener('click', loadLiga);
+
+// ── Boot ───────────────────────────────────────────────────────────────────
+loadTurmas();
+// Verificar se há jogo activo
+api('/game/state').then(d => {
+  if(d && d.active !== false) {
+    setConn(true);
+    document.getElementById('nav-game').style.display = '';
+  }
+});
+</script>
+</body>
+</html>

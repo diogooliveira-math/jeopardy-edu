@@ -1,0 +1,9 @@
+id: circunferencia
+label: circunferêcia
+keywords: centro, raio, distÃ¢ncia, pontos
+
+text:
+Uma circunferência é um conjunto de pontos onde a sua distância ao centro de exatamente o raio. No caso, é fixe.
+links: centro, raio
+
+ 

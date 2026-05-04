@@ -1,0 +1,8 @@
+id: progressao_geometrica
+label: Progressão Geométrica
+keywords: sucessão, razão, quociente constante, termos, ordem
+
+text:
+Uma progressão geométrica (PG) é uma sucessão em que o quociente entre dois termos consecutivos consecutivos é sempre constante. Essa razão representa-se por r. O termo geral é dado por a_n = a_1 * r^(n-1). Quando |r| > 1 a progressão diverge; quando 0 < |r| < 1 converge para zero.
+
+links: sucessao, razao_geometrica, termo_geral, soma_progressao_geometrica

@@ -1,0 +1,8 @@
+id: termo_geral
+label: Termo Geral
+keywords: fórmula, índice, n-ésimo, expressão algébrica
+
+text:
+O termo geral de uma sucessão é uma expressão (fórmula) que permite calcular qualquer termo a partir da sua ordem n. Para uma PA: a_n = a_1 + (n-1)*d. Para uma PG: a_n = a_1 * r^(n-1). Conhecendo o termo geral é possível calcular qualquer termo sem listar todos os anteriores.
+
+links: sucessao, progressao_aritmetica, progressao_geometrica

@@ -1,0 +1,8 @@
+id: progressao_aritmetica
+label: Progressão Aritmética
+keywords: sucessão, razão, diferença constante, termos, ordem
+
+text:
+Uma progressão aritmética (PA) é uma sucessão em que a diferença entre dois termos consecutivos é sempre constante. Essa diferença chama-se razão e representa-se por d. O termo geral é dado por a_n = a_1 + (n-1)*d. Quando d > 0 a progressão é crescente; quando d < 0 é decrescente; quando d = 0 é constante (e também geométrica).
+
+links: sucessao, razao_aritmetica, termo_geral, soma_progressao_aritmetica

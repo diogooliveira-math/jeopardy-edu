@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grafo de Conhecimento — Modelos Discretos</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #fafafa; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+    section { border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem; background: #fff; }
+    h2 { margin-top: 0; color: #222; }
+    a { color: #0066cc; }
+    .keywords { font-size: 0.85rem; color: #666; }
+    .links { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+<h1>Grafo de Conhecimento — Modelos Discretos</h1>
+
+<section id="progressao_aritmetica">
+  <h2>Progressão Aritmética</h2>
+  <p>Uma progressão aritmética (PA) é uma sucessão em que a diferença entre dois termos consecutivos é sempre constante. Essa diferença chama-se razão e representa-se por d. O termo geral é dado por a_n = a_1 + (n-1)*d. Quando d > 0 a progressão é crescente; quando d < 0 é decrescente; quando d = 0 é constante (e também geométrica).</p>
+  <p><strong>Palavras-chave:</strong> sucessão, razão, diferença constante, termos, ordem</p>
+  <p><strong>Ligações:</strong> <a href="#sucessao">sucessao</a>, <a href="#razao_aritmetica">razao_aritmetica</a>, <a href="#termo_geral">termo_geral</a>, <a href="#soma_progressao_aritmetica">soma_progressao_aritmetica</a></p>
+</section>
+
+<section id="triangulo">
+  <h2>triângulo</h2>
+  <p>Um triângulo é uma figura geométrica formada por três segmentos que ligam três vértices.</p>
+  <p><strong>Palavras-chave:</strong> figura geométrica, vértice, segmento</p>
+  <p><strong>Ligações:</strong> <a href="#figura geométrica">figura geométrica</a>, <a href="#vértice">vértice</a>, <a href="#segmento">segmento</a></p>
+</section>
+
+<section id="sucessao">
+  <h2>Sucessão</h2>
+  <p>Uma sucessão é uma função cujo domínio é o conjunto dos números naturais (ou um subconjunto finito dele). Cada valor da função é chamado termo; a sua posição é o índice ou ordem. Escreve-se (a_n) ou a_1, a_2, a_3, ...</p>
+  <p><strong>Palavras-chave:</strong> função, naturais, domínio, termo, índice, ordem</p>
+  <p><strong>Ligações:</strong> <a href="#progressao_aritmetica">progressao_aritmetica</a>, <a href="#progressao_geometrica">progressao_geometrica</a>, <a href="#termo_geral">termo_geral</a></p>
+</section>
+
+<section id="circunferencia">
+  <h2>circunferêcia</h2>
+  <p>Uma circunferência é um conjunto de pontos onde a sua distância ao centro de exatamente o raio. No caso, é fixe.</p>
+  <p><strong>Palavras-chave:</strong> centro, raio, distÃ¢ncia, pontos</p>
+  <p><strong>Ligações:</strong> <a href="#centro">centro</a>, <a href="#raio">raio</a></p>
+</section>
+
+<section id="progressao_geometrica">
+  <h2>Progressão Geométrica</h2>
+  <p>Uma progressão geométrica (PG) é uma sucessão em que o quociente entre dois termos consecutivos consecutivos é sempre constante. Essa razão representa-se por r. O termo geral é dado por a_n = a_1 * r^(n-1). Quando |r| > 1 a progressão diverge; quando 0 < |r| < 1 converge para zero.</p>
+  <p><strong>Palavras-chave:</strong> sucessão, razão, quociente constante, termos, ordem</p>
+  <p><strong>Ligações:</strong> <a href="#sucessao">sucessao</a>, <a href="#razao_geometrica">razao_geometrica</a>, <a href="#termo_geral">termo_geral</a>, <a href="#soma_progressao_geometrica">soma_progressao_geometrica</a></p>
+</section>
+
+<section id="razao_aritmetica">
+  <h2>Razão de uma Progressão Aritmética</h2>
+  <p>A razão de uma PA é a diferença constante d = a_(n+1) - a_n entre quaisquer dois termos consecutivos. Pode ser positiva, negativa ou nula. Determina completamente o comportamento da progressão junto com o primeiro termo.</p>
+  <p><strong>Palavras-chave:</strong> diferença, constante, d, consecutivos</p>
+  <p><strong>Ligações:</strong> <a href="#progressao_aritmetica">progressao_aritmetica</a>, <a href="#termo_geral">termo_geral</a></p>
+</section>
+
+<section id="termo_geral">
+  <h2>Termo Geral</h2>
+  <p>O termo geral de uma sucessão é uma expressão (fórmula) que permite calcular qualquer termo a partir da sua ordem n. Para uma PA: a_n = a_1 + (n-1)*d. Para uma PG: a_n = a_1 * r^(n-1). Conhecendo o termo geral é possível calcular qualquer termo sem listar todos os anteriores.</p>
+  <p><strong>Palavras-chave:</strong> fórmula, índice, n-ésimo, expressão algébrica</p>
+  <p><strong>Ligações:</strong> <a href="#sucessao">sucessao</a>, <a href="#progressao_aritmetica">progressao_aritmetica</a>, <a href="#progressao_geometrica">progressao_geometrica</a></p>
+</section>
+
+<section id="razao_geometrica">
+  <h2>Razão de uma Progressão Geométrica</h2>
+  <p>A razão de uma PG é o quociente constante r = a_(n+1) / a_n entre quaisquer dois termos consecutivos (com a_n diferente de zero). Pode ser qualquer número real não nulo. Se r = 1 todos os termos são iguais.</p>
+  <p><strong>Palavras-chave:</strong> quociente, constante, r, consecutivos</p>
+  <p><strong>Ligações:</strong> <a href="#progressao_geometrica">progressao_geometrica</a>, <a href="#termo_geral">termo_geral</a></p>
+</section>
+
+<section id="soma_progressao_geometrica">
+  <h2>Soma de uma PG</h2>
+  <p>A soma dos primeiros n termos de uma PG (com r diferente de 1) é S_n = a_1 * (r^n - 1) / (r - 1). Quando |r| < 1 e n tende para infinito, a soma infinita converge para S = a_1 / (1 - r).</p>
+  <p><strong>Palavras-chave:</strong> soma, primeiros n termos, S_n, fórmula, razão</p>
+  <p><strong>Ligações:</strong> <a href="#progressao_geometrica">progressao_geometrica</a>, <a href="#termo_geral">termo_geral</a></p>
+</section>
+
+<section id="soma_progressao_aritmetica">
+  <h2>Soma de uma PA</h2>
+  <p>A soma dos primeiros n termos de uma PA é S_n = n * (a_1 + a_n) / 2, ou equivalentemente S_n = n * (2*a_1 + (n-1)*d) / 2. Esta fórmula foi demonstrada por Gauss somando a sequência nos dois sentidos.</p>
+  <p><strong>Palavras-chave:</strong> soma, primeiros n termos, S_n, fórmula</p>
+  <p><strong>Ligações:</strong> <a href="#progressao_aritmetica">progressao_aritmetica</a>, <a href="#termo_geral">termo_geral</a></p>
+</section>
+</body>
+</html>

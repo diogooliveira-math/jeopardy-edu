@@ -1,0 +1,8 @@
+id: soma_progressao_aritmetica
+label: Soma de uma PA
+keywords: soma, primeiros n termos, S_n, fórmula
+
+text:
+A soma dos primeiros n termos de uma PA é S_n = n * (a_1 + a_n) / 2, ou equivalentemente S_n = n * (2*a_1 + (n-1)*d) / 2. Esta fórmula foi demonstrada por Gauss somando a sequência nos dois sentidos.
+
+links: progressao_aritmetica, termo_geral
